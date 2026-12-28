@@ -1,4 +1,4 @@
-const CACHE_NAME = 'spendwise-online-v2';
+const CACHE_NAME = 'spendwise-online-v3';
 const ASSETS = [
   './',
   './index.html',
