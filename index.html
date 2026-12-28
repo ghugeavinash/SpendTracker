@@ -1666,7 +1666,7 @@
                                 const matchedCat = state.categories.find(c => c.name.toLowerCase() === cols[3].toLowerCase());
                                 imported.push({
                                     id: 'imp_' + Date.now() + '_' + i,
-                                    date: cols[1] || '2026-11-24',
+                                    date: cols[1] || getLocalDateISO(0),
                                     title: cols[2] || 'Imported Expense',
                                     categoryId: matchedCat ? matchedCat.id : 'food',
                                     amount: parseFloat(cols[4]),
@@ -1698,7 +1698,7 @@
                 'This will replace your current transactions with sample expenses for November 2026.',
                 () => {
                     state.expenses = generateNov2026SampleExpenses();
-                    state.selectedMonth = '2026-11';
+                    state.selectedMonth = getLocalMonthISO();
                     saveState();
                     renderAll();
                     showToast('Sample data loaded');
