@@ -660,6 +660,21 @@
             }
         };
 
+        // Returns local device date as "YYYY-MM-DD"
+        function getLocalDateISO(offsetDays = 0) {
+            const d = new Date();
+            d.setDate(d.getDate() + offsetDays);
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+        // Returns local device month as "YYYY-MM"
+        function getLocalMonthISO() {
+
+            return getLocalDateISO(0).slice(0, 7);
+        }
+
         let donutChart = null;
         let barChart = null;
         let deferredInstallPrompt = null;
@@ -692,7 +707,14 @@
             applyTheme(state.settings.theme);
             bindEvents();
             renderAll();
+        
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') {
+                    renderAll();
+                }
+            });
         });
+
 
         function loadState() {
             try {
@@ -858,7 +880,8 @@
 
             const [y, m] = state.selectedMonth.split('-').map(Number);
             const totalDaysInMonth = new Date(y, m, 0).getDate();
-            const currentDay = state.selectedMonth === '2026-11' ? 24 : 1;
+            const isCurrentMonth = state.selectedMonth === getLocalMonthISO();
+            const currentDay = isCurrentMonth ? new Date().getDate() : 1;
             const daysLeft = Math.max(totalDaysInMonth - currentDay + 1, 1);
             const safeDaily = remaining / daysLeft;
 
@@ -924,8 +947,8 @@
         }
 
         function formatRelativeDateHeader(dateStr) {
-            if (dateStr === '2026-11-24') return 'Today';
-            if (dateStr === '2026-11-23') return 'Yesterday';
+            if (dateStr === getLocalDateISO(0)) return 'Today';
+            if (dateStr === getLocalDateISO(-1)) return 'Yesterday';
             const [y, m, d] = dateStr.split('-').map(Number);
             const dateObj = new Date(y, m - 1, d);
             return dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
@@ -1375,14 +1398,14 @@
         }
 
         function setQuickDate(type) {
-            const targetDate = type === 'yesterday' ? '2026-11-23' : '2026-11-24';
+            const targetDate = type === 'yesterday' ? getLocalDateISO(-1) : getLocalDateISO(0);
             document.getElementById('sheet-date-input').value = targetDate;
             updateQuickDateChipVisuals(targetDate);
         }
 
         function updateQuickDateChipVisuals(dateVal) {
-            const todayBtn = document.getElementById('date-chip-today');
-            const yestBtn = document.getElementById('date-chip-yesterday');
+            todayBtn.className = dateVal === getLocalDateISO(0) ? activeCls : inactiveCls;
+            yestBtn.className = dateVal === getLocalDateISO(-1) ? activeCls : inactiveCls;
             const activeCls = 'px-3 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white tap-press';
             const inactiveCls = 'px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 tap-press';
 
