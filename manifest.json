@@ -1,11 +1,14 @@
 {
   "name": "SpendWise - Expense Tracker",
   "short_name": "SpendWise",
-  "description": "Track your daily expenses across custom categories completely offline.",
+  "description": "Track your daily expenses across custom categories.",
+  "lang": "en",
+  "dir": "ltr",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#0f172a",
   "theme_color": "#4f46e5",
   "icons": [
