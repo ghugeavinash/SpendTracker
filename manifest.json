@@ -29,21 +29,21 @@
   "screenshots": [
     {
       "src": "./screenshots/home.png",
-      "sizes": "1080x1920",
+      "sizes": "1035x1840",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "SpendWise Home & Monthly Budget (Portrait)"
     },
     {
       "src": "./screenshots/analytics.png",
-      "sizes": "1080x1920",
+      "sizes": "1044x1856",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "SpendWise Spending Insights & Charts"
     },
     {
       "src": "./screenshots/categories.png",
-      "sizes": "1920x1080",
+      "sizes": "1044x1856",
       "type": "image/png",
       "form_factor": "wide",
       "label": "SpendWise Split Dashboard (Landscape)"
