@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="en" class="light">
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>SpendWise Mobile — Smart Expense Tracker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>SpendWise — Smart Expense Tracker</title>
 
     <!-- PWA & Mobile App Meta Tags -->
     <meta name="mobile-web-app-capable" content="yes">
@@ -15,7 +17,7 @@
     <link rel="manifest" href="./manifest.json">
     <link rel="apple-touch-icon" sizes="180x180" href="./icon-512.png">
 
-    <!-- Register Service Worker for Offline Support -->
+    <!-- Register Service Worker -->
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
@@ -49,7 +51,7 @@
     </script>
 
     <style>
-        /* Native Mobile App Feel & Smooth Transitions */
+        /* Native App Feel & Responsive Orientation Support */
         * {
             -webkit-tap-highlight-color: transparent;
             box-sizing: border-box;
@@ -61,7 +63,6 @@
         input, select, textarea {
             user-select: text;
         }
-        /* Hide scrollbars while preserving horizontal/vertical scroll */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -69,29 +70,33 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
-        /* Bottom Sheet Drawer Animation */
         .sheet-backdrop {
             transition: opacity 0.25s ease;
         }
         .sheet-panel {
             transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        /* Safe Area Insets for iOS/Android Notch & Home Bar */
         .pb-safe {
             padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
         }
         .pt-safe {
             padding-top: max(0.75rem, env(safe-area-inset-top));
         }
-        /* Subtle Haptic Tap Press */
         .tap-press:active {
             transform: scale(0.96);
             transition: transform 0.08s ease;
         }
-        /* Swipe Item Transition */
         .tx-card-inner {
             transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
             touch-action: pan-y;
+        }
+        /* Smooth adaptive container when rotating between portrait & landscape */
+        .app-shell {
+            width: 100%;
+            max-width: 1024px;
+            margin-left: auto;
+            margin-right: auto;
+            min-height: 100dvh;
         }
     </style>
 </head>
