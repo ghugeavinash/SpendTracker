@@ -1,7 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="light">
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" class="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -93,20 +91,25 @@
         /* Smooth adaptive container when rotating between portrait & landscape */
         .app-shell {
             width: 100%;
-            max-width: 1024px;
+            max-width: 480px;
             margin-left: auto;
             margin-right: auto;
             min-height: 100dvh;
+        }
+        @media (orientation: landscape) and (min-width: 640px), (min-width: 1024px) {
+            .app-shell {
+                max-width: 1120px;
+            }
         }
     </style>
 </head>
 <body class="bg-slate-200 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased flex justify-center min-h-screen">
 
-    <!-- Mobile App Shell Frame (Max-width 480px centered on desktop, edge-to-edge on mobile) -->
-    <div id="app-shell" class="w-full max-w-[480px] min-h-screen bg-slate-50 dark:bg-slate-900 sm:shadow-2xl sm:border-x sm:border-slate-200/80 dark:sm:border-slate-800 flex flex-col relative overflow-x-hidden">
+    <!-- Adaptive App Shell (Portrait column on phones, expands in landscape/desktop) -->
+    <div id="app-shell" class="app-shell bg-slate-50 dark:bg-slate-900 sm:shadow-2xl sm:border-x sm:border-slate-200/80 dark:sm:border-slate-800 flex flex-col relative overflow-x-hidden">
 
         <!-- Top Mobile App Bar -->
-        <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-lg border-b border-slate-200/70 dark:border-slate-800 px-4 pt-safe pb-2.5">
+        <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-lg border-b border-slate-200/70 dark:border-slate-800 px-3 sm:px-5 md:px-6 lg:px-8 pt-safe pb-2.5">
             <div class="flex items-center justify-between gap-2">
                 <!-- App Brand -->
                 <div class="flex items-center gap-2">
@@ -144,7 +147,7 @@
         </header>
 
         <!-- Install PWA Banner (Dismissible) -->
-        <div id="pwa-install-banner" class="mx-4 mt-3 p-3 rounded-2xl bg-indigo-600 text-white shadow-md shadow-indigo-500/20 flex items-center justify-between gap-2.5">
+        <div id="pwa-install-banner" class="mx-3 sm:mx-5 md:mx-6 lg:mx-8 mt-3 p-3 rounded-2xl bg-indigo-600 text-white shadow-md shadow-indigo-500/20 flex items-center justify-between gap-2.5">
             <div class="flex items-center gap-2.5 min-w-0">
                 <div class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
                     <i data-lucide="smartphone" class="w-4 h-4"></i>
@@ -163,68 +166,70 @@
         </div>
 
         <!-- Main Scrollable Viewport Content -->
-        <main class="flex-1 px-4 pt-4 pb-28 space-y-5">
+        <main class="flex-1 px-3 sm:px-5 md:px-6 lg:px-8 pt-4 pb-28 space-y-5">
 
             <!-- ================= TAB 1: HOME ================= -->
-            <section id="tab-home" class="space-y-4">
-                <!-- Hero Monthly Summary Card -->
-                <div class="rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-600 to-violet-700 p-5 text-white shadow-lg shadow-indigo-500/25 relative overflow-hidden">
-                    <!-- Decorative Circles -->
-                    <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-white/10 pointer-events-none"></div>
-                    <div class="absolute -left-6 -bottom-10 w-28 h-28 rounded-full bg-white/5 pointer-events-none"></div>
+            <section id="tab-home" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                <!-- Left Column: Budget Hero + Search & Category Filters -->
+                <div class="lg:col-span-5 space-y-4 lg:sticky lg:top-20">
+                    <!-- Hero Monthly Summary Card -->
+                    <div class="rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-600 to-violet-700 p-5 text-white shadow-lg shadow-indigo-500/25 relative overflow-hidden">
+                        <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-white/10 pointer-events-none"></div>
+                        <div class="absolute -left-6 -bottom-10 w-28 h-28 rounded-full bg-white/5 pointer-events-none"></div>
 
-                    <div class="flex items-center justify-between mb-1">
-                        <span class="text-xs font-medium text-indigo-100">Total Monthly Spend</span>
-                        <button onclick="openBudgetSheet()" class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-[11px] font-semibold backdrop-blur-xs tap-press">
-                            <i data-lucide="sliders-horizontal" class="w-3 h-3"></i>
-                            <span>Edit Budget</span>
-                        </button>
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-medium text-indigo-100">Total Monthly Spend</span>
+                            <button onclick="openBudgetSheet()" class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-[11px] font-semibold backdrop-blur-xs tap-press">
+                                <i data-lucide="sliders-horizontal" class="w-3 h-3"></i>
+                                <span>Edit Budget</span>
+                            </button>
+                        </div>
+
+                        <div id="hero-total-spend" class="text-3xl font-extrabold tracking-tight my-1">₹0</div>
+
+                        <!-- Budget Progress Bar -->
+                        <div class="mt-4 space-y-1.5">
+                            <div class="flex justify-between text-[11px] font-medium text-indigo-100">
+                                <span id="hero-budget-used-pct">0% of budget used</span>
+                                <span id="hero-budget-fraction">₹0 / ₹40,000</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-black/20 rounded-full overflow-hidden p-0.5">
+                                <div id="hero-budget-bar" class="h-full bg-emerald-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Allowance & Tx Count Strip -->
+                        <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-xs">
+                            <div>
+                                <span class="text-indigo-200 text-[10px] block">Remaining Allowance</span>
+                                <span id="hero-remaining-allowance" class="font-bold text-sm">₹40,000</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-indigo-200 text-[10px] block">Safe Daily Limit</span>
+                                <span id="hero-daily-safe" class="font-bold text-sm">₹0 / day</span>
+                            </div>
+                        </div>
                     </div>
 
-                    <div id="hero-total-spend" class="text-3xl font-extrabold tracking-tight my-1">₹0</div>
+                    <!-- Search & Quick Filter Bar -->
+                    <div class="space-y-2.5">
+                        <div class="relative">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="home-search-input" placeholder="Search transactions, notes, UPI..." class="w-full pl-10 pr-9 py-2.5 bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-2xs">
+                            <button id="clear-search-btn" onclick="clearHomeSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                                <i data-lucide="x-circle" class="w-4 h-4"></i>
+                            </button>
+                        </div>
 
-                    <!-- Budget Progress Bar -->
-                    <div class="mt-4 space-y-1.5">
-                        <div class="flex justify-between text-[11px] font-medium text-indigo-100">
-                            <span id="hero-budget-used-pct">0% of budget used</span>
-                            <span id="hero-budget-fraction">₹0 / ₹40,000</span>
-                        </div>
-                        <div class="w-full h-2.5 bg-black/20 rounded-full overflow-hidden p-0.5">
-                            <div id="hero-budget-bar" class="h-full bg-emerald-400 rounded-full transition-all duration-500" style="width: 0%"></div>
-                        </div>
-                    </div>
-
-                    <!-- Bottom Allowance & Tx Count Strip -->
-                    <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-xs">
-                        <div>
-                            <span class="text-indigo-200 text-[10px] block">Remaining Allowance</span>
-                            <span id="hero-remaining-allowance" class="font-bold text-sm">₹40,000</span>
-                        </div>
-                        <div class="text-right">
-                            <span class="text-indigo-200 text-[10px] block">Safe Daily Limit</span>
-                            <span id="hero-daily-safe" class="font-bold text-sm">₹0 / day</span>
+                        <!-- Horizontal Scrollable Category Filter Pills -->
+                        <div id="home-category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+                            <!-- Rendered dynamically -->
                         </div>
                     </div>
                 </div>
 
-                <!-- Search & Quick Filter Bar -->
-                <div class="space-y-2.5">
-                    <div class="relative">
-                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                        <input type="text" id="home-search-input" placeholder="Search transactions, notes, UPI..." class="w-full pl-10 pr-9 py-2.5 bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-2xs">
-                        <button id="clear-search-btn" onclick="clearHomeSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
-                            <i data-lucide="x-circle" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-
-                    <!-- Horizontal Scrollable Category Filter Pills -->
-                    <div id="home-category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
-                        <!-- Rendered dynamically -->
-                    </div>
-                </div>
-
-                <!-- Grouped Transactions List -->
-                <div class="space-y-4">
+                <!-- Right Column: Grouped Transactions List -->
+                <div class="lg:col-span-7 space-y-4">
                     <div class="flex items-center justify-between">
                         <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Transactions</h2>
                         <span class="text-[11px] text-slate-400 flex items-center gap-1">
@@ -256,7 +261,7 @@
                     </div>
                 </div>
 
-                <!-- Key Mobile Insight Cards (3-col compact grid) -->
+                <!-- Key Mobile Insight Cards -->
                 <div class="grid grid-cols-3 gap-2.5">
                     <div class="bg-white dark:bg-slate-800/80 p-3 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 shadow-2xs">
                         <span class="text-[10px] font-semibold uppercase text-slate-400 block">Daily Avg</span>
@@ -272,37 +277,36 @@
                     </div>
                 </div>
 
-                <!-- Category Breakdown Donut Card -->
-                <div class="bg-white dark:bg-slate-800/80 p-4 rounded-3xl border border-slate-200/70 dark:border-slate-700/70 shadow-2xs space-y-4">
-                    <div class="flex items-center justify-between">
-                        <h3 class="text-sm font-bold text-slate-900 dark:text-white">Category Breakdown</h3>
-                        <span id="analytics-total-badge" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-500/10 px-2.5 py-1 rounded-full">₹0</span>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Category Breakdown Donut Card -->
+                    <div class="bg-white dark:bg-slate-800/80 p-4 rounded-3xl border border-slate-200/70 dark:border-slate-700/70 shadow-2xs space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Category Breakdown</h3>
+                            <span id="analytics-total-badge" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-500/10 px-2.5 py-1 rounded-full">₹0</span>
+                        </div>
+                        <div class="relative h-56 md:h-64 w-full flex items-center justify-center">
+                            <canvas id="mobileCategoryChart"></canvas>
+                            <div id="donut-empty" class="hidden text-xs text-slate-400">No expenses in this month</div>
+                        </div>
+                        <div id="category-breakdown-list" class="space-y-2.5 pt-2 border-t border-slate-100 dark:border-slate-700/70"></div>
                     </div>
-                    <div class="relative h-52 w-full flex items-center justify-center">
-                        <canvas id="mobileCategoryChart"></canvas>
-                        <div id="donut-empty" class="hidden text-xs text-slate-400">No expenses in this month</div>
-                    </div>
-                    <!-- Percentage Breakdown List -->
-                    <div id="category-breakdown-list" class="space-y-2.5 pt-2 border-t border-slate-100 dark:border-slate-700/70">
-                        <!-- Rendered dynamically -->
-                    </div>
-                </div>
 
-                <!-- Daily / Weekly Spending Bar Chart Card -->
-                <div class="bg-white dark:bg-slate-800/80 p-4 rounded-3xl border border-slate-200/70 dark:border-slate-700/70 shadow-2xs space-y-3">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Spending Trend</h3>
-                            <p class="text-[11px] text-slate-400">Selected month activity</p>
+                    <!-- Daily / Weekly Spending Bar Chart Card -->
+                    <div class="bg-white dark:bg-slate-800/80 p-4 rounded-3xl border border-slate-200/70 dark:border-slate-700/70 shadow-2xs space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-900 dark:text-white">Spending Trend</h3>
+                                <p class="text-[11px] text-slate-400">Selected month activity</p>
+                            </div>
+                            <div class="flex bg-slate-100 dark:bg-slate-700 p-0.5 rounded-xl text-[11px] font-semibold">
+                                <button id="chart-daily-btn" onclick="setAnalyticsBarMode('daily')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-300 shadow-2xs">Daily</button>
+                                <button id="chart-weekly-btn" onclick="setAnalyticsBarMode('weekly')" class="px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-300">Weekly</button>
+                            </div>
                         </div>
-                        <div class="flex bg-slate-100 dark:bg-slate-700 p-0.5 rounded-xl text-[11px] font-semibold">
-                            <button id="chart-daily-btn" onclick="setAnalyticsBarMode('daily')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-300 shadow-2xs">Daily</button>
-                            <button id="chart-weekly-btn" onclick="setAnalyticsBarMode('weekly')" class="px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-300">Weekly</button>
+                        <div class="relative h-56 md:h-64 w-full flex items-center justify-center">
+                            <canvas id="mobileTrendChart"></canvas>
+                            <div id="bar-empty" class="hidden text-xs text-slate-400">No trend data available</div>
                         </div>
-                    </div>
-                    <div class="relative h-48 w-full flex items-center justify-center">
-                        <canvas id="mobileTrendChart"></canvas>
-                        <div id="bar-empty" class="hidden text-xs text-slate-400">No trend data available</div>
                     </div>
                 </div>
             </section>
@@ -320,10 +324,7 @@
                     </button>
                 </div>
 
-                <!-- Categories Grid -->
-                <div id="categories-grid-container" class="grid grid-cols-2 gap-3">
-                    <!-- Rendered dynamically -->
-                </div>
+                <div id="categories-grid-container" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
             </section>
 
             <!-- ================= TAB 4: SETTINGS & BACKUP ================= -->
@@ -333,122 +334,123 @@
                     <p class="text-xs text-slate-500 dark:text-slate-400">Manage preferences, data backups & PWA install</p>
                 </div>
 
-                <!-- Preferences Card -->
-                <div class="bg-white dark:bg-slate-800/80 rounded-3xl border border-slate-200/70 dark:border-slate-700/70 divide-y divide-slate-100 dark:divide-slate-700/70 overflow-hidden">
-                    <div class="p-4 flex items-center justify-between">
-                        <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-                                <i data-lucide="target" class="w-4 h-4"></i>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <!-- Preferences Card -->
+                        <div class="bg-white dark:bg-slate-800/80 rounded-3xl border border-slate-200/70 dark:border-slate-700/70 divide-y divide-slate-100 dark:divide-slate-700/70 overflow-hidden">
+                            <div class="p-4 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                                        <i data-lucide="target" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-900 dark:text-white">Monthly Budget Limit</p>
+                                        <p class="text-[11px] text-slate-500 dark:text-slate-400" id="settings-budget-display">₹40,000</p>
+                                    </div>
+                                </div>
+                                <button onclick="openBudgetSheet()" class="px-3 py-1.5 bg-slate-100 dark:bg-slate-700 text-xs font-bold rounded-xl text-slate-700 dark:text-slate-200 tap-press">Edit</button>
                             </div>
-                            <div>
-                                <p class="text-xs font-bold text-slate-900 dark:text-white">Monthly Budget Limit</p>
-                                <p class="text-[11px] text-slate-500 dark:text-slate-400" id="settings-budget-display">₹40,000</p>
+
+                            <div class="p-4 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                                        <i data-lucide="coins" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-900 dark:text-white">Active Currency</p>
+                                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Tap to switch currency symbol</p>
+                                    </div>
+                                </div>
+                                <select id="settings-currency-select" onchange="setCurrency(this.value)" class="px-3 py-1.5 bg-slate-100 dark:bg-slate-700 text-xs font-bold rounded-xl text-slate-800 dark:text-white focus:outline-none">
+                                    <option value="₹">₹ INR</option>
+                                    <option value="$">$ USD</option>
+                                    <option value="€">€ EUR</option>
+                                    <option value="£">£ GBP</option>
+                                </select>
                             </div>
                         </div>
-                        <button onclick="openBudgetSheet()" class="px-3 py-1.5 bg-slate-100 dark:bg-slate-700 text-xs font-bold rounded-xl text-slate-700 dark:text-slate-200 tap-press">Edit</button>
-                    </div>
 
-                    <div class="p-4 flex items-center justify-between">
-                        <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-                                <i data-lucide="coins" class="w-4 h-4"></i>
+                        <!-- Data Backup & Restore Card -->
+                        <div class="bg-white dark:bg-slate-800/80 rounded-3xl border border-slate-200/70 dark:border-slate-700/70 p-4 space-y-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Data Backup & Restore</h3>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button onclick="exportData('csv')" class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-700/60 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200/70 dark:border-slate-600/50 flex flex-col items-center gap-1.5 text-center tap-press">
+                                    <i data-lucide="file-spreadsheet" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
+                                    <span class="text-xs font-bold">Export CSV</span>
+                                </button>
+                                <button onclick="exportData('json')" class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-700/60 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200/70 dark:border-slate-600/50 flex flex-col items-center gap-1.5 text-center tap-press">
+                                    <i data-lucide="file-json" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+                                    <span class="text-xs font-bold">Backup JSON</span>
+                                </button>
                             </div>
-                            <div>
-                                <p class="text-xs font-bold text-slate-900 dark:text-white">Active Currency</p>
-                                <p class="text-[11px] text-slate-500 dark:text-slate-400">Tap to switch currency symbol</p>
+
+                            <label class="w-full p-3 rounded-2xl bg-indigo-50/70 dark:bg-indigo-500/10 border border-dashed border-indigo-300 dark:border-indigo-500/40 flex items-center justify-center gap-2 text-xs font-bold text-indigo-700 dark:text-indigo-300 cursor-pointer tap-press">
+                                <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                                <span>Import from JSON or CSV</span>
+                                <input type="file" id="mobile-import-input" accept=".json,.csv" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- PWA Home Screen Installation Guide -->
+                        <div class="bg-gradient-to-br from-slate-800 to-slate-900 dark:from-slate-800 dark:to-slate-950 text-white rounded-3xl p-4 space-y-3 border border-slate-700">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+                                    <i data-lucide="download-cloud" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xs font-bold">Install as Native Mobile App</h3>
+                                    <p class="text-[10px] text-slate-400">Full-screen experience with offline storage</p>
+                                </div>
+                            </div>
+                            <div class="space-y-2 text-[11px] text-slate-300 bg-white/5 p-3 rounded-2xl">
+                                <p><strong class="text-white">Android (Chrome):</strong> Tap the <span class="text-indigo-300 font-semibold">⋮ Menu</span> in top right → <span class="text-indigo-300 font-semibold">Add to Home screen</span> or <span class="text-indigo-300 font-semibold">Install app</span>.</p>
+                                <p><strong class="text-white">iOS (Safari):</strong> Tap the <span class="text-indigo-300 font-semibold">Share icon (□↑)</span> at the bottom → Scroll down and tap <span class="text-indigo-300 font-semibold">Add to Home Screen</span>.</p>
                             </div>
                         </div>
-                        <select id="settings-currency-select" onchange="setCurrency(this.value)" class="px-3 py-1.5 bg-slate-100 dark:bg-slate-700 text-xs font-bold rounded-xl text-slate-800 dark:text-white focus:outline-none">
-                            <option value="₹">₹ INR</option>
-                            <option value="$">$ USD</option>
-                            <option value="€">€ EUR</option>
-                            <option value="£">£ GBP</option>
-                        </select>
-                    </div>
-                </div>
 
-                <!-- Data Backup & Restore Card -->
-                <div class="bg-white dark:bg-slate-800/80 rounded-3xl border border-slate-200/70 dark:border-slate-700/70 p-4 space-y-3">
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Data Backup & Restore</h3>
-                    <div class="grid grid-cols-2 gap-2.5">
-                        <button onclick="exportData('csv')" class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-700/60 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200/70 dark:border-slate-600/50 flex flex-col items-center gap-1.5 text-center tap-press">
-                            <i data-lucide="file-spreadsheet" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
-                            <span class="text-xs font-bold">Export CSV</span>
-                        </button>
-                        <button onclick="exportData('json')" class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-700/60 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200/70 dark:border-slate-600/50 flex flex-col items-center gap-1.5 text-center tap-press">
-                            <i data-lucide="file-json" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
-                            <span class="text-xs font-bold">Backup JSON</span>
-                        </button>
-                    </div>
-
-                    <label class="w-full p-3 rounded-2xl bg-indigo-50/70 dark:bg-indigo-500/10 border border-dashed border-indigo-300 dark:border-indigo-500/40 flex items-center justify-center gap-2 text-xs font-bold text-indigo-700 dark:text-indigo-300 cursor-pointer tap-press">
-                        <i data-lucide="upload-cloud" class="w-4 h-4"></i>
-                        <span>Import from JSON or CSV</span>
-                        <input type="file" id="mobile-import-input" accept=".json,.csv" class="hidden">
-                    </label>
-                </div>
-
-                <!-- PWA Home Screen Installation Guide -->
-                <div class="bg-gradient-to-br from-slate-800 to-slate-900 dark:from-slate-800 dark:to-slate-950 text-white rounded-3xl p-4 space-y-3 border border-slate-700">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
-                            <i data-lucide="download-cloud" class="w-4 h-4"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-xs font-bold">Install as Native Mobile App</h3>
-                            <p class="text-[10px] text-slate-400">Full-screen experience with offline storage</p>
+                        <!-- Sample & Danger Zone -->
+                        <div class="bg-white dark:bg-slate-800/80 rounded-3xl border border-slate-200/70 dark:border-slate-700/70 p-4 space-y-2.5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Reset Options</h3>
+                            <button onclick="confirmLoadSampleData()" class="w-full py-2.5 px-4 rounded-2xl bg-slate-100 dark:bg-slate-700 text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center justify-center gap-2 tap-press">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
+                                <span>Load Nov 2026 Sample Data</span>
+                            </button>
+                            <button onclick="confirmClearAllData()" class="w-full py-2.5 px-4 rounded-2xl bg-rose-50 dark:bg-rose-500/10 text-xs font-bold text-rose-600 dark:text-rose-400 flex items-center justify-center gap-2 tap-press">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                <span>Clear All Stored Data</span>
+                            </button>
                         </div>
                     </div>
-                    <div class="space-y-2 text-[11px] text-slate-300 bg-white/5 p-3 rounded-2xl">
-                        <p><strong class="text-white">Android (Chrome):</strong> Tap the <span class="text-indigo-300 font-semibold">⋮ Menu</span> in top right → <span class="text-indigo-300 font-semibold">Add to Home screen</span> or <span class="text-indigo-300 font-semibold">Install app</span>.</p>
-                        <p><strong class="text-white">iOS (Safari):</strong> Tap the <span class="text-indigo-300 font-semibold">Share icon (□↑)</span> at the bottom → Scroll down and tap <span class="text-indigo-300 font-semibold">Add to Home Screen</span>.</p>
-                    </div>
-                </div>
-
-                <!-- Sample & Danger Zone -->
-                <div class="bg-white dark:bg-slate-800/80 rounded-3xl border border-slate-200/70 dark:border-slate-700/70 p-4 space-y-2.5">
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Reset Options</h3>
-                    <button onclick="confirmLoadSampleData()" class="w-full py-2.5 px-4 rounded-2xl bg-slate-100 dark:bg-slate-700 text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center justify-center gap-2 tap-press">
-                        <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
-                        <span>Load Nov 2026 Sample Data</span>
-                    </button>
-                    <button onclick="confirmClearAllData()" class="w-full py-2.5 px-4 rounded-2xl bg-rose-50 dark:bg-rose-500/10 text-xs font-bold text-rose-600 dark:text-rose-400 flex items-center justify-center gap-2 tap-press">
-                        <i data-lucide="trash-2" class="w-4 h-4"></i>
-                        <span>Clear All Stored Data</span>
-                    </button>
                 </div>
             </section>
         </main>
 
         <!-- Sticky Bottom Tab Bar with Center Floating Action Button (+) -->
-        <nav class="fixed bottom-0 z-30 w-full max-w-[480px] bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg border-t border-slate-200/80 dark:border-slate-800 px-2 pt-1.5 pb-safe">
-            <div class="grid grid-cols-5 items-center">
-                <!-- Tab 1: Home -->
+        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 z-30 app-shell !min-h-0 bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg border-t border-slate-200/80 dark:border-slate-800 px-2 pt-1.5 pb-safe">
+            <div class="grid grid-cols-5 items-center max-w-2xl mx-auto">
                 <button onclick="switchTab('home')" data-tab="home" class="nav-tab-btn flex flex-col items-center justify-center py-1 text-indigo-600 dark:text-indigo-400 tap-press">
                     <i data-lucide="home" class="w-5 h-5"></i>
                     <span class="text-[10px] font-bold mt-0.5">Home</span>
                 </button>
 
-                <!-- Tab 2: Analytics -->
                 <button onclick="switchTab('analytics')" data-tab="analytics" class="nav-tab-btn flex flex-col items-center justify-center py-1 text-slate-400 dark:text-slate-500 tap-press">
                     <i data-lucide="pie-chart" class="w-5 h-5"></i>
                     <span class="text-[10px] font-semibold mt-0.5">Analytics</span>
                 </button>
 
-                <!-- Center Floating Action Button (+) -->
                 <div class="flex items-center justify-center -mt-7">
                     <button onclick="openExpenseSheet()" aria-label="Quick Add Expense" class="w-14 h-14 rounded-full bg-gradient-to-tr from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-500/40 flex items-center justify-center border-4 border-slate-50 dark:border-slate-900 tap-press">
                         <i data-lucide="plus" class="w-7 h-7 stroke-[2.5]"></i>
                     </button>
                 </div>
 
-                <!-- Tab 3: Categories -->
                 <button onclick="switchTab('categories')" data-tab="categories" class="nav-tab-btn flex flex-col items-center justify-center py-1 text-slate-400 dark:text-slate-500 tap-press">
                     <i data-lucide="layout-grid" class="w-5 h-5"></i>
                     <span class="text-[10px] font-semibold mt-0.5">Categories</span>
                 </button>
 
-                <!-- Tab 4: Settings -->
                 <button onclick="switchTab('settings')" data-tab="settings" class="nav-tab-btn flex flex-col items-center justify-center py-1 text-slate-400 dark:text-slate-500 tap-press">
                     <i data-lucide="settings" class="w-5 h-5"></i>
                     <span class="text-[10px] font-semibold mt-0.5">Settings</span>
@@ -459,8 +461,7 @@
         <!-- ================= BOTTOM SHEET 1: QUICK ADD / EDIT EXPENSE DRAWER ================= -->
         <div id="expense-sheet" class="fixed inset-0 z-50 hidden">
             <div onclick="closeExpenseSheet()" class="sheet-backdrop fixed inset-0 bg-slate-950/60 backdrop-blur-xs opacity-0"></div>
-            <div class="sheet-panel fixed bottom-0 left-1/2 -translate-x-1/2 translate-y-full w-full max-w-[480px] bg-white dark:bg-slate-900 rounded-t-3xl shadow-2xl border-t border-slate-200 dark:border-slate-800 max-h-[92vh] overflow-y-auto no-scrollbar pb-safe">
-                <!-- Drag Handle -->
+            <div class="sheet-panel fixed bottom-0 left-1/2 -translate-x-1/2 translate-y-full w-full max-w-md md:max-w-xl mx-auto bg-white dark:bg-slate-900 rounded-t-3xl md:rounded-3xl md:bottom-6 shadow-2xl border-t md:border border-slate-200 dark:border-slate-800 max-h-[92vh] overflow-y-auto no-scrollbar pb-safe">
                 <div class="w-10 h-1.5 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto mt-3 mb-2"></div>
 
                 <div class="px-5 pb-5 space-y-4">
@@ -474,7 +475,6 @@
                     <form id="mobile-expense-form" class="space-y-4">
                         <input type="hidden" id="sheet-edit-id" value="">
 
-                        <!-- Big Touch-Friendly Amount Display / Input -->
                         <div class="bg-slate-50 dark:bg-slate-800/80 rounded-2xl p-3.5 border border-slate-200/80 dark:border-slate-700 text-center">
                             <label for="sheet-amount-input" class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Enter Amount</label>
                             <div class="flex items-center justify-center gap-1">
@@ -483,24 +483,19 @@
                             </div>
                         </div>
 
-                        <!-- Horizontal Scrollable Category Icon Chips -->
                         <div>
                             <div class="flex items-center justify-between mb-1.5">
                                 <label class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Category</label>
                                 <button type="button" onclick="openNewCategorySheet(true)" class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400">+ Custom</button>
                             </div>
-                            <div id="sheet-category-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
-                                <!-- Rendered dynamically -->
-                            </div>
+                            <div id="sheet-category-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1"></div>
                         </div>
 
-                        <!-- Description Input -->
                         <div>
                             <label for="sheet-desc-input" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Description</label>
                             <input type="text" id="sheet-desc-input" required placeholder="What did you spend on?" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
                         </div>
 
-                        <!-- Date Selection (Quick Chips + Custom Date Input) -->
                         <div>
                             <label class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">Date</label>
                             <div class="flex items-center gap-2">
@@ -510,7 +505,6 @@
                             </div>
                         </div>
 
-                        <!-- Payment Mode Pills -->
                         <div>
                             <label class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">Payment Mode</label>
                             <div id="sheet-payment-pills" class="grid grid-cols-4 gap-2">
@@ -521,7 +515,6 @@
                             </div>
                         </div>
 
-                        <!-- Save Button -->
                         <button type="submit" class="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-lg shadow-indigo-500/30 flex items-center justify-center gap-2 tap-press">
                             <i data-lucide="check-circle-2" class="w-4 h-4"></i>
                             <span id="sheet-submit-label">Save Expense</span>
@@ -534,7 +527,7 @@
         <!-- ================= BOTTOM SHEET 2: NEW CUSTOM CATEGORY ================= -->
         <div id="new-category-sheet" class="fixed inset-0 z-50 hidden">
             <div onclick="closeNewCategorySheet()" class="sheet-backdrop fixed inset-0 bg-slate-950/60 backdrop-blur-xs opacity-0"></div>
-            <div class="sheet-panel fixed bottom-0 left-1/2 -translate-x-1/2 translate-y-full w-full max-w-[480px] bg-white dark:bg-slate-900 rounded-t-3xl shadow-2xl border-t border-slate-200 dark:border-slate-800 pb-safe">
+            <div class="sheet-panel fixed bottom-0 left-1/2 -translate-x-1/2 translate-y-full w-full max-w-md md:max-w-xl mx-auto bg-white dark:bg-slate-900 rounded-t-3xl md:rounded-3xl md:bottom-6 shadow-2xl border-t md:border border-slate-200 dark:border-slate-800 pb-safe">
                 <div class="w-10 h-1.5 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto mt-3 mb-2"></div>
                 <div class="px-5 pb-5 space-y-4">
                     <div class="flex items-center justify-between">
@@ -549,20 +542,14 @@
                             <input type="text" id="custom-cat-name" required placeholder="e.g., Pet Care, Subscriptions, Fitness" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
                         </div>
 
-                        <!-- Emoji / Icon Picker -->
                         <div>
                             <label class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">Choose Emoji Icon</label>
-                            <div id="emoji-picker-grid" class="grid grid-cols-6 gap-2">
-                                <!-- Populated via JS -->
-                            </div>
+                            <div id="emoji-picker-grid" class="grid grid-cols-6 gap-2"></div>
                         </div>
 
-                        <!-- Color Swatch Picker -->
                         <div>
                             <label class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">Color Swatch</label>
-                            <div id="color-swatch-grid" class="flex items-center gap-2.5 flex-wrap">
-                                <!-- Populated via JS -->
-                            </div>
+                            <div id="color-swatch-grid" class="flex items-center gap-2.5 flex-wrap"></div>
                         </div>
 
                         <button type="submit" class="w-full py-3 rounded-2xl bg-indigo-600 text-white font-bold text-sm shadow-md tap-press">Create Category</button>
@@ -574,7 +561,7 @@
         <!-- ================= BOTTOM SHEET 3: INLINE BUDGET EDITOR ================= -->
         <div id="budget-sheet" class="fixed inset-0 z-50 hidden">
             <div onclick="closeBudgetSheet()" class="sheet-backdrop fixed inset-0 bg-slate-950/60 backdrop-blur-xs opacity-0"></div>
-            <div class="sheet-panel fixed bottom-0 left-1/2 -translate-x-1/2 translate-y-full w-full max-w-[480px] bg-white dark:bg-slate-900 rounded-t-3xl shadow-2xl border-t border-slate-200 dark:border-slate-800 pb-safe">
+            <div class="sheet-panel fixed bottom-0 left-1/2 -translate-x-1/2 translate-y-full w-full max-w-md md:max-w-xl mx-auto bg-white dark:bg-slate-900 rounded-t-3xl md:rounded-3xl md:bottom-6 shadow-2xl border-t md:border border-slate-200 dark:border-slate-800 pb-safe">
                 <div class="w-10 h-1.5 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto mt-3 mb-2"></div>
                 <div class="px-5 pb-5 space-y-4">
                     <div class="flex items-center justify-between">
@@ -594,10 +581,10 @@
             </div>
         </div>
 
-        <!-- ================= BOTTOM SHEET 4: CONFIRMATION DIALOG (Replaces confirm()) ================= -->
+        <!-- ================= BOTTOM SHEET 4: CONFIRMATION DIALOG ================= -->
         <div id="confirm-sheet" class="fixed inset-0 z-50 hidden">
             <div onclick="closeConfirmSheet()" class="sheet-backdrop fixed inset-0 bg-slate-950/60 backdrop-blur-xs opacity-0"></div>
-            <div class="sheet-panel fixed bottom-0 left-1/2 -translate-x-1/2 translate-y-full w-full max-w-[480px] bg-white dark:bg-slate-900 rounded-t-3xl shadow-2xl border-t border-slate-200 dark:border-slate-800 pb-safe">
+            <div class="sheet-panel fixed bottom-0 left-1/2 -translate-x-1/2 translate-y-full w-full max-w-md md:max-w-xl mx-auto bg-white dark:bg-slate-900 rounded-t-3xl md:rounded-3xl md:bottom-6 shadow-2xl border-t md:border border-slate-200 dark:border-slate-800 pb-safe">
                 <div class="w-10 h-1.5 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto mt-3 mb-2"></div>
                 <div class="px-5 pb-5 space-y-4 text-center">
                     <div class="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto">
@@ -615,7 +602,7 @@
             </div>
         </div>
 
-        <!-- Mobile Toast Pill Notification (Replaces alert()) -->
+        <!-- Mobile Toast Pill Notification -->
         <div id="mobile-toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-3 transition-all duration-300">
             <div class="px-4 py-2 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold shadow-xl flex items-center gap-2">
                 <span id="toast-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -626,13 +613,6 @@
     </div>
 
     <script>
-        /**
-         * SpendWise Mobile — PWA Expense Tracker
-         * Complete mobile-first state management, localStorage persistence, touch gestures,
-         * Chart.js analytics, and inline PWA manifest + Service Worker registration.
-         */
-
-        // --- Default Categories with Native Emojis & Vibrant Colors ---
         const DEFAULT_CATEGORIES = [
             { id: 'food', name: 'Food & Dining', emoji: '🍔', color: '#f97316', isDefault: true },
             { id: 'groceries', name: 'Groceries', emoji: '🛒', color: '#10b981', isDefault: true },
@@ -655,7 +635,6 @@
             INIT: 'spendwise_mobile_init_v1'
         };
 
-        // --- App State ---
         let state = {
             expenses: [],
             categories: [],
@@ -665,11 +644,11 @@
                 theme: 'light',
                 installDismissed: false
             },
-            selectedMonth: '2026-11', // Default to Nov 2026 per current date context
+            selectedMonth: '2026-11',
             activeTab: 'home',
             homeFilterCategory: 'ALL',
             homeSearchQuery: '',
-            analyticsBarMode: 'daily', // 'daily' | 'weekly'
+            analyticsBarMode: 'daily',
             drawerState: {
                 selectedCategoryId: 'food',
                 selectedPayment: 'UPI',
@@ -685,51 +664,13 @@
         let barChart = null;
         let deferredInstallPrompt = null;
 
-        // --- PWA Setup (Dynamic Manifest & Service Worker via Blob/Data URL) ---
         function setupPWA() {
-            try {
-                const manifest = {
-                    name: 'SpendWise Mobile',
-                    short_name: 'SpendWise',
-                    description: 'Native-feeling mobile personal expense tracker PWA',
-                    start_url: '.',
-                    display: 'standalone',
-                    background_color: '#0f172a',
-                    theme_color: '#4f46e5',
-                    icons: [
-                        {
-                            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%234f46e5'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='96'%3E💳%3C/text%3E%3C/svg%3E",
-                            sizes: '192x192',
-                            type: 'image/svg+xml'
-                        }
-                    ]
-                };
-                const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-                document.getElementById('pwa-manifest').setAttribute('href', URL.createObjectURL(manifestBlob));
-
-                // Register lightweight inline Service Worker for offline shell readiness
-                if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-                    const swCode = `
-                        self.addEventListener('install', (e) => self.skipWaiting());
-                        self.addEventListener('activate', (e) => self.clients.claim());
-                        self.addEventListener('fetch', (e) => {
-                            e.respondWith(fetch(e.request).catch(() => new Response('Offline')));
-                        });
-                    `;
-                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
-                    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-                }
-            } catch (e) {
-                // Ignore in sandboxed iframe environments
-            }
-
             window.addEventListener('beforeinstallprompt', (e) => {
                 e.preventDefault();
                 deferredInstallPrompt = e;
             });
         }
 
-        // --- Sample Data Generator for November 2026 ---
         function generateNov2026SampleExpenses() {
             return [
                 { id: 'tx_101', title: 'Dinner at Truffles Koramangala', amount: 1280, categoryId: 'food', date: '2026-11-24', paymentMethod: 'UPI' },
@@ -745,7 +686,6 @@
             ];
         }
 
-        // --- Initialization ---
         document.addEventListener('DOMContentLoaded', () => {
             setupPWA();
             loadState();
@@ -775,8 +715,9 @@
                     state.expenses = savedExps ? JSON.parse(savedExps) : [];
                 }
 
-                if (state.settings.installDismissed) {
-                    document.getElementById('pwa-install-banner').classList.add('hidden');
+                const banner = document.getElementById('pwa-install-banner');
+                if (state.settings.installDismissed && banner) {
+                    banner.classList.add('hidden');
                 }
             } catch (err) {
                 state.categories = [...DEFAULT_CATEGORIES];
@@ -795,7 +736,6 @@
         }
 
         function bindEvents() {
-            // Search Input
             const searchInput = document.getElementById('home-search-input');
             searchInput.addEventListener('input', (e) => {
                 state.homeSearchQuery = e.target.value.trim().toLowerCase();
@@ -803,20 +743,12 @@
                 renderHomeTransactions();
             });
 
-            // Expense Form Submit
             document.getElementById('mobile-expense-form').addEventListener('submit', handleExpenseFormSubmit);
-
-            // Custom Category Form Submit
             document.getElementById('new-category-form').addEventListener('submit', handleNewCategorySubmit);
-
-            // Budget Form Submit
             document.getElementById('mobile-budget-form').addEventListener('submit', handleBudgetFormSubmit);
-
-            // File Import
             document.getElementById('mobile-import-input').addEventListener('change', handleFileImport);
         }
 
-        // --- Navigation & Month Controls ---
         function switchTab(tabName) {
             state.activeTab = tabName;
             ['home', 'analytics', 'categories', 'settings'].forEach(t => {
@@ -851,7 +783,6 @@
             return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
         }
 
-        // --- Currency & Theme ---
         function cycleCurrency() {
             const idx = CURRENCIES.indexOf(state.settings.currency);
             state.settings.currency = CURRENCIES[(idx + 1) % CURRENCIES.length];
@@ -900,11 +831,11 @@
             return state.expenses.filter(e => e.date.startsWith(state.selectedMonth));
         }
 
-        // --- Master Render ---
         function renderAll() {
             document.getElementById('current-month-label').textContent = formatMonthDisplay(state.selectedMonth);
             document.getElementById('currency-cycle-btn').textContent = state.settings.currency;
-            document.getElementById('settings-currency-select').value = state.settings.currency;
+            const currencySelect = document.getElementById('settings-currency-select');
+            if (currencySelect) currencySelect.value = state.settings.currency;
 
             renderHomeHero();
             renderHomeCategoryPills();
@@ -917,7 +848,6 @@
             lucide.createIcons();
         }
 
-        // --- TAB 1: HOME RENDERING ---
         function renderHomeHero() {
             const monthExps = getMonthExpenses();
             const totalSpent = monthExps.reduce((sum, e) => sum + e.amount, 0);
@@ -926,7 +856,6 @@
             const clampedPct = Math.min(pct, 100);
             const remaining = Math.max(budget - totalSpent, 0);
 
-            // Calculate remaining days in selected month (assuming Nov 24, 2026 if current month)
             const [y, m] = state.selectedMonth.split('-').map(Number);
             const totalDaysInMonth = new Date(y, m, 0).getDate();
             const currentDay = state.selectedMonth === '2026-11' ? 24 : 1;
@@ -1026,7 +955,6 @@
 
             emptyState.classList.add('hidden');
 
-            // Group by date
             const groups = {};
             filtered.forEach(exp => {
                 if (!groups[exp.date]) groups[exp.date] = [];
@@ -1060,13 +988,11 @@
             const cat = getCategory(exp.categoryId);
             return `
                 <div class="relative rounded-2xl overflow-hidden bg-rose-600 select-none" data-tx-wrapper="${exp.id}">
-                    <!-- Swipe Delete Reveal Background -->
                     <button onclick="deleteExpenseWithConfirm('${exp.id}')" class="absolute inset-y-0 right-0 w-20 flex flex-col items-center justify-center text-white text-[10px] font-bold gap-0.5">
                         <i data-lucide="trash-2" class="w-4 h-4"></i>
                         <span>Delete</span>
                     </button>
 
-                    <!-- Foreground Touchable Card -->
                     <div onclick="openExpenseSheet('${exp.id}')" data-swipe-card="${exp.id}" class="tx-card-inner relative bg-white dark:bg-slate-800/95 p-3.5 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between gap-3 cursor-pointer active:bg-slate-50 dark:active:bg-slate-800">
                         <div class="flex items-center gap-3 min-w-0">
                             <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-lg shrink-0" style="background-color: ${cat.color}20">
@@ -1089,7 +1015,6 @@
             `;
         }
 
-        // --- Touch Swipe-to-Delete Gesture Handler ---
         function attachSwipeHandlers() {
             document.querySelectorAll('[data-swipe-card]').forEach(card => {
                 let startX = 0;
@@ -1122,7 +1047,6 @@
             });
         }
 
-        // --- TAB 2: ANALYTICS RENDERING ---
         function setAnalyticsBarMode(mode) {
             state.analyticsBarMode = mode;
             const dailyBtn = document.getElementById('chart-daily-btn');
@@ -1148,7 +1072,6 @@
             document.getElementById('analytics-month-subtitle').textContent = `Analytics for ${formatMonthDisplay(state.selectedMonth)}`;
             document.getElementById('analytics-total-badge').textContent = formatMoney(total);
 
-            // Insight Cards
             const uniqueDays = new Set(monthExps.map(e => e.date)).size;
             const dailyAvg = uniqueDays > 0 ? total / uniqueDays : 0;
             document.getElementById('insight-daily-avg').textContent = formatMoney(Math.round(dailyAvg));
@@ -1173,7 +1096,6 @@
                 document.getElementById('insight-peak-day').textContent = '—';
             }
 
-            // Donut Chart & Percentage List
             const donutCanvas = document.getElementById('mobileCategoryChart');
             const donutEmpty = document.getElementById('donut-empty');
             const breakdownList = document.getElementById('category-breakdown-list');
@@ -1243,7 +1165,6 @@
                 }).join('');
             }
 
-            // Daily / Weekly Trend Bar Chart
             const barCanvas = document.getElementById('mobileTrendChart');
             const barEmpty = document.getElementById('bar-empty');
             if (barChart) barChart.destroy();
@@ -1319,7 +1240,6 @@
             }
         }
 
-        // --- TAB 3: CATEGORIES RENDERING ---
         function renderCategoriesTab() {
             const container = document.getElementById('categories-grid-container');
             const monthExps = getMonthExpenses();
@@ -1371,13 +1291,11 @@
             );
         }
 
-        // --- TAB 4: SETTINGS RENDERING ---
         function renderSettingsTab() {
             document.getElementById('settings-budget-display').textContent = formatMoney(state.settings.monthlyBudget);
             document.getElementById('settings-currency-select').value = state.settings.currency;
         }
 
-        // --- BOTTOM SHEET DRAWERS LOGIC ---
         function showSheet(sheetId) {
             const sheet = document.getElementById(sheetId);
             const backdrop = sheet.querySelector('.sheet-backdrop');
@@ -1400,7 +1318,6 @@
             }, 280);
         }
 
-        // Expense Add/Edit Drawer
         function openExpenseSheet(editId = null) {
             document.getElementById('sheet-currency-symbol').textContent = state.settings.currency;
 
@@ -1533,7 +1450,6 @@
             );
         }
 
-        // Custom Category Bottom Sheet
         function openNewCategorySheet(fromExpenseDrawer = false) {
             state.drawerState.reopenExpenseDrawerAfterCat = fromExpenseDrawer;
             if (fromExpenseDrawer) closeExpenseSheet();
@@ -1600,7 +1516,6 @@
             showToast(`Added "${name}"`);
         }
 
-        // Budget Sheet
         function openBudgetSheet() {
             document.getElementById('budget-sheet-currency').textContent = state.settings.currency;
             document.getElementById('budget-sheet-input').value = state.settings.monthlyBudget;
@@ -1623,7 +1538,6 @@
             }
         }
 
-        // Confirmation Sheet
         function openConfirmSheet(title, msg, onConfirm) {
             document.getElementById('confirm-sheet-title').textContent = title;
             document.getElementById('confirm-sheet-msg').textContent = msg;
@@ -1642,7 +1556,6 @@
             hideSheet('confirm-sheet');
         }
 
-        // --- PWA Install Banner & Actions ---
         function triggerInstallPrompt() {
             if (deferredInstallPrompt) {
                 deferredInstallPrompt.prompt();
@@ -1659,10 +1572,10 @@
         function dismissInstallBanner() {
             state.settings.installDismissed = true;
             saveState();
-            document.getElementById('pwa-install-banner').classList.add('hidden');
+            const banner = document.getElementById('pwa-install-banner');
+            if (banner) banner.classList.add('hidden');
         }
 
-        // --- Data Export / Import / Reset ---
         function exportData(format) {
             if (state.expenses.length === 0) {
                 showToast('No expenses to export', true);
@@ -1783,7 +1696,6 @@
             );
         }
 
-        // --- Toast Feedback ---
         let toastTimer = null;
         function showToast(msg, isError = false) {
             const toast = document.getElementById('mobile-toast');
@@ -1808,3 +1720,4 @@
     </script>
 </body>
 </html>
+```[cite: 6]
