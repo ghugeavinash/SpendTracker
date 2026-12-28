@@ -9,6 +9,7 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
+  "categories": ["finance", "productivity"],
   "background_color": "#0f172a",
   "theme_color": "#4f46e5",
   "icons": [
@@ -23,6 +24,29 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./screenshots/home.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "SpendWise Home & Monthly Budget (Portrait)"
+    },
+    {
+      "src": "./screenshots/analytics.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "SpendWise Spending Insights & Charts"
+    },
+    {
+      "src": "./screenshots/categories.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "SpendWise Split Dashboard (Landscape)"
     }
   ]
 }
