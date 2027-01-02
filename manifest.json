@@ -4,9 +4,9 @@
   "description": "Track your daily expenses across custom categories.",
   "lang": "en",
   "dir": "ltr",
-  "id": "./",
-  "start_url": "./",
-  "scope": "./",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "any",
   "categories": ["finance", "productivity"],
@@ -14,7 +14,7 @@
   "theme_color": "#4f46e5",
   "icons": [
     {
-      "src": "./icon-512.png",
+      "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
@@ -28,21 +28,21 @@
   ],
   "screenshots": [
     {
-      "src": "./screenshots/home.png",
+      "src": "/screenshots/home.png",
       "sizes": "1035x1840",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "SpendWise Home & Monthly Budget (Portrait)"
     },
     {
-      "src": "./screenshots/analytics.png",
+      "src": "/screenshots/analytics.png",
       "sizes": "1044x1856",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "SpendWise Spending Insights & Charts"
     },
     {
-      "src": "./screenshots/categories.png",
+      "src": "/screenshots/categories.png",
       "sizes": "1044x1856",
       "type": "image/png",
       "form_factor": "wide",
